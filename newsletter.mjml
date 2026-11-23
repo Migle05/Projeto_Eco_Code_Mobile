@@ -1,0 +1,63 @@
+<mjml>
+  <mj-body background-color="#eeeeee">
+
+    <mj-section background-color="#2e8b57">
+      <mj-column>
+        <mj-text color="#ffffff" font-size="24px" align="center" font-weight="bold">
+          Reutiliza o teu Android!
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section background-color="#ffffff">
+      <mj-column>
+        <mj-image src="assets/images/logoSemFundo.png" alt="Telemóvel e sustentabilidade" width="500px"/>
+        
+        <mj-text font-size="22px" color="#2e8b57" align="center" font-weight="bold">
+          Dá uma nova vida ao teu telemóvel!
+        </mj-text>
+
+        <mj-text font-size="16px" align="center">
+          Tens um telemóvel Android antigo que já não utilizas? Em vez de o deixares guardado, podes dar-lhe uma segunda oportunidade!
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section background-color="#ffffff">
+      <mj-column>
+        <mj-text font-size="20px" color="#2e8b57" font-weight="bold">
+          Porque reutilizar?
+        </mj-text>
+
+        <mj-text>
+          🌍 Ajuda a reduzir o lixo eletrónico.
+        </mj-text>
+
+        <mj-text>
+          🌱 Protege o ambiente.
+        </mj-text>
+
+        <mj-text>
+          📱 Permite que outras pessoas utilizem o telemóvel.
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section background-color="#ffffff">
+      <mj-column>
+        <mj-button background-color="#2e8b57" href="https://migle05.github.io/Projeto_Eco_Code_Mobile/">
+          Participa na campanha!
+        </mj-button>
+      </mj-column>
+    </mj-section>
+
+    <mj-section background-color="#2e8b57">
+      <mj-column>
+        <mj-text color="#ffffff" align="center" font-size="14px">
+          Reutiliza hoje, protege o amanhã!
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
+  </mj-body>
+</mjml>
