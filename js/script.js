@@ -43,8 +43,6 @@ window.addEventListener("resize", () => {
     if (window.innerWidth > 700) fecharMenu();
 });
 
-// Separadores
-
 document.querySelectorAll(".tabs-container").forEach(grupo => {
     const botoes = grupo.querySelectorAll(".tab-button");
     const conteudos = grupo.querySelectorAll(".tab-content");
@@ -92,8 +90,6 @@ document.querySelectorAll(".tabs-container").forEach(grupo => {
     selecionarTab(botoes[0]);
 });
 
-// Perguntas frequentes
-
 const perguntasFAQ = document.querySelectorAll(".faq-question");
 
 perguntasFAQ.forEach(pergunta => {
@@ -118,8 +114,6 @@ perguntasFAQ.forEach(pergunta => {
         }
     });
 });
-
-// Preferências de privacidade
 
 const cookieBanner = document.getElementById("cookie-banner");
 const STORAGE_KEY = "ecoCodeMobilePrivacyChoice";
