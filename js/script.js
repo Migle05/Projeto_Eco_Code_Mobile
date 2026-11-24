@@ -1,146 +1,149 @@
+// Separadores das datas e dos objetivos
 
-const navBar = document.getElementById("navBar");
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
+const grupos = document.querySelectorAll(".tabs-container");
 
-function atualizarNavbar() {
-    navBar.classList.toggle("scrolled", window.scrollY > 40);
-}
+grupos.forEach(function(grupo) {
 
-function fecharMenu() {
-    navLinks.classList.remove("open");
-    menuToggle.classList.remove("active");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Abrir menu");
-}
-
-window.addEventListener("scroll", atualizarNavbar, { passive: true });
-atualizarNavbar();
-
-menuToggle.addEventListener("click", () => {
-    const aberto = navLinks.classList.toggle("open");
-
-    menuToggle.classList.toggle("active", aberto);
-    menuToggle.setAttribute("aria-expanded", aberto);
-    menuToggle.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
-});
-
-navLinks.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", fecharMenu);
-});
-
-document.addEventListener("click", event => {
-    if (!navLinks.contains(event.target) && !menuToggle.contains(event.target)) {
-        fecharMenu();
-    }
-});
-
-document.addEventListener("keydown", event => {
-    if (event.key === "Escape") fecharMenu();
-});
-
-window.addEventListener("resize", () => {
-    if (window.innerWidth > 700) fecharMenu();
-});
-
-document.querySelectorAll(".tabs-container").forEach(grupo => {
     const botoes = grupo.querySelectorAll(".tab-button");
     const conteudos = grupo.querySelectorAll(".tab-content");
 
-    function selecionarTab(botao) {
-        const id = botao.dataset.tab;
-        const selecionado = grupo.querySelector(`#${id}`);
+    botoes.forEach(function(botao) {
 
-        if (!selecionado) return;
+        botao.addEventListener("click", function() {
 
-        botoes.forEach(outro => {
-            const ativo = outro === botao;
+            // Esconder todos os conteúdos
 
-            outro.classList.toggle("active", ativo);
-            outro.setAttribute("aria-selected", ativo);
-            outro.setAttribute("tabindex", ativo ? "0" : "-1");
+            conteudos.forEach(function(conteudo) {
+                conteudo.hidden = true;
+            });
+
+            // Retirar a seleção de todos os botões
+
+            botoes.forEach(function(outroBotao) {
+                outroBotao.classList.remove("active");
+            });
+
+            // Mostrar o conteúdo selecionado
+
+            const id = botao.getAttribute("data-tab");
+            const conteudoSelecionado = document.getElementById(id);
+
+            conteudoSelecionado.hidden = false;
+
+            // Selecionar o botão clicado
+
+            botao.classList.add("active");
+
         });
 
-        conteudos.forEach(conteudo => {
-            const ativo = conteudo === selecionado;
-
-            conteudo.classList.toggle("active", ativo);
-            conteudo.hidden = !ativo;
-        });
-    }
-
-    botoes.forEach(botao => {
-        botao.addEventListener("click", () => selecionarTab(botao));
-
-        botao.addEventListener("keydown", event => {
-            if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
-
-            event.preventDefault();
-
-            const lista = Array.from(botoes);
-            const atual = lista.indexOf(botao);
-            const direcao = event.key === "ArrowRight" ? 1 : -1;
-            const proximo = lista[(atual + direcao + lista.length) % lista.length];
-
-            proximo.focus();
-            selecionarTab(proximo);
-        });
     });
 
-    selecionarTab(botoes[0]);
 });
 
-const perguntasFAQ = document.querySelectorAll(".faq-question");
 
-perguntasFAQ.forEach(pergunta => {
-    pergunta.addEventListener("click", () => {
-        const resposta = document.getElementById(pergunta.getAttribute("aria-controls"));
+// Perguntas frequentes
+
+const perguntas = document.querySelectorAll(".faq-question");
+
+perguntas.forEach(function(pergunta) {
+
+    pergunta.addEventListener("click", function() {
+
+        const id = pergunta.getAttribute("aria-controls");
+        const resposta = document.getElementById(id);
         const item = pergunta.closest(".faq-item");
-        const aberta = pergunta.getAttribute("aria-expanded") === "true";
 
-        perguntasFAQ.forEach(outra => {
-            const outraResposta = document.getElementById(outra.getAttribute("aria-controls"));
-            const outroItem = outra.closest(".faq-item");
+        // Verificar se a resposta está aberta
 
-            outra.setAttribute("aria-expanded", "false");
-            outraResposta.hidden = true;
-            outroItem.classList.remove("active");
-        });
+        if (resposta.hidden === true) {
 
-        if (!aberta) {
-            pergunta.setAttribute("aria-expanded", "true");
+            // Fechar todas as outras respostas
+
+            perguntas.forEach(function(outraPergunta) {
+
+                const idOutra = outraPergunta.getAttribute("aria-controls");
+                const outraResposta = document.getElementById(idOutra);
+                const outroItem = outraPergunta.closest(".faq-item");
+
+                outraResposta.hidden = true;
+
+                outraPergunta.setAttribute("aria-expanded", "false");
+
+                outroItem.classList.remove("active");
+
+                outraPergunta.querySelector(".faq-icon").textContent = "+";
+
+            });
+
+            // Abrir a resposta selecionada
+
             resposta.hidden = false;
+
+            pergunta.setAttribute("aria-expanded", "true");
+
             item.classList.add("active");
+
+            pergunta.querySelector(".faq-icon").textContent = "−";
+
+        } else {
+
+            // Fechar a resposta selecionada
+
+            resposta.hidden = true;
+
+            pergunta.setAttribute("aria-expanded", "false");
+
+            item.classList.remove("active");
+
+            pergunta.querySelector(".faq-icon").textContent = "+";
+
         }
+
     });
+
 });
 
-const cookieBanner = document.getElementById("cookie-banner");
-const STORAGE_KEY = "ecoCodeMobilePrivacyChoice";
 
-function guardarPreferencia(escolha) {
-    try {
-        localStorage.setItem(STORAGE_KEY, escolha);
-    } catch (erro) {
-        console.warn("Não foi possível guardar a preferência.", erro);
-    }
+// Mensagem de privacidade
 
-    cookieBanner.hidden = true;
+const mensagemCookies = document.getElementById("cookie-banner");
+
+const botaoAceitar = document.getElementById("acceptCookies");
+const botaoRecusar = document.getElementById("rejectCookies");
+
+
+// Verificar se já existe uma preferência guardada
+
+const preferencia = localStorage.getItem("ecoCodeMobilePrivacyChoice");
+
+if (preferencia === null) {
+
+    mensagemCookies.hidden = false;
+
+} else {
+
+    mensagemCookies.hidden = true;
+
 }
 
-try {
-    const preferencia = localStorage.getItem(STORAGE_KEY);
-    cookieBanner.hidden = preferencia === "aceite" || preferencia === "recusada";
-} catch (erro) {
-    cookieBanner.hidden = false;
-}
 
-document.getElementById("acceptCookies").addEventListener("click", () => {
-    guardarPreferencia("aceite");
+// Guardar a preferência quando o utilizador aceita
+
+botaoAceitar.addEventListener("click", function() {
+
+    localStorage.setItem("ecoCodeMobilePrivacyChoice", "aceite");
+
+    mensagemCookies.hidden = true;
+
 });
 
-document.getElementById("rejectCookies").addEventListener("click", () => {
-    guardarPreferencia("recusada");
-});
 
-console.log("Eco Code Mobile iniciado com sucesso! 🌱");
+// Guardar a preferência quando o utilizador recusa
+
+botaoRecusar.addEventListener("click", function() {
+
+    localStorage.setItem("ecoCodeMobilePrivacyChoice", "recusada");
+
+    mensagemCookies.hidden = true;
+
+});
