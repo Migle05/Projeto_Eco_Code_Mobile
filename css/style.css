@@ -730,6 +730,18 @@ img {
     color: #315b35;
 }
 
+.btnAceitar:hover {
+    background: #8fbf72;
+    border-color: #527d45;
+    color: #315b35;
+}
+
+.btnRejeitar:hover {
+    background: #647267;
+    border-color: #333;
+    color: #fff
+}
+
 
 /* Ajustes para tablets */
 
